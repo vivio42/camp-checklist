@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>キャンプ持ち物チェックリスト</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>⛺ キャンプ持ち物チェックリスト</h1>
+    <p class="lead">ソロキャンプの準備を、もっと身軽に。条件を選ぶだけで持ち物リストを自動で作ります。</p>
+  </header>
+
+  <main>
+    <!-- 条件の入力エリア -->
+    <section class="card" id="condition-card">
+      <h2>1. キャンプの条件</h2>
+      <form id="condition-form">
+        <label>
+          人数
+          <input type="number" id="people" min="1" max="20" value="1">
+        </label>
+
+        <label>
+          季節
+          <select id="season">
+            <option value="spring">春</option>
+            <option value="summer">夏</option>
+            <option value="autumn">秋</option>
+            <option value="winter">冬</option>
+          </select>
+        </label>
+
+        <label>
+          泊数
+          <select id="nights">
+            <option value="0">日帰り</option>
+            <option value="1" selected>1泊</option>
+            <option value="2">2泊</option>
+            <option value="3">3泊以上</option>
+          </select>
+        </label>
+
+        <label>
+          スタイル
+          <select id="style">
+            <option value="solo" selected>ソロ</option>
+            <option value="family">ファミリー</option>
+            <option value="group">グループ</option>
+          </select>
+        </label>
+
+        <label class="check-label">
+          <input type="checkbox" id="pet">
+          ペットを連れて行く
+        </label>
+
+        <button type="submit" class="btn-primary">リストを作る</button>
+      </form>
+    </section>
+
+    <!-- 季節ごとの注意 -->
+    <p id="season-tip" class="tip" hidden></p>
+
+    <!-- 持ち物リストのエリア -->
+    <section class="card" id="list-card" hidden>
+      <div class="list-header">
+        <h2>2. 持ち物リスト</h2>
+        <span id="progress-text">0 / 0</span>
+      </div>
+      <div class="progress"><div id="progress-bar"></div></div>
+
+      <div id="checklist"></div>
+
+      <form id="add-form" class="add-form">
+        <input type="text" id="new-item" placeholder="持ち物を追加（例：トランプ）" maxlength="40">
+        <button type="submit">追加</button>
+      </form>
+
+      <div class="actions">
+        <button type="button" id="uncheck-all">チェックを全部外す</button>
+        <button type="button" id="print-list">印刷する</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© ビビオラボ株式会社</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

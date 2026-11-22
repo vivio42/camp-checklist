@@ -1,0 +1,146 @@
+/* ===== 色やサイズの共通設定 ===== */
+:root {
+  --green: #2f6b4f;
+  --green-light: #e6f1eb;
+  --orange: #e07a2f;
+  --text: #2b2b2b;
+  --muted: #6b6b6b;
+  --bg: #f7f5ef;
+  --card: #ffffff;
+  --line: #ddd8cc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+/* ===== ヘッダー・フッター ===== */
+.site-header {
+  background: var(--green);
+  color: #fff;
+  padding: 24px 16px;
+  text-align: center;
+}
+.site-header h1 { margin: 0; font-size: 1.5rem; }
+.lead { margin: 4px 0 0; opacity: 0.9; }
+
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 16px;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ===== カード ===== */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.card h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--green); }
+
+/* ===== 条件フォーム ===== */
+#condition-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+#condition-form label { display: flex; flex-direction: column; font-size: 0.9rem; gap: 4px; }
+#condition-form .check-label { flex-direction: row; align-items: center; gap: 8px; }
+
+input, select, button { font: inherit; }
+input[type="number"], input[type="text"], select {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+button:hover { background: var(--green-light); }
+
+.btn-primary {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+  font-weight: bold;
+}
+.btn-primary:hover { background: #c8661f; }
+
+/* ===== 季節の注意 ===== */
+.tip {
+  background: #fff6e8;
+  border-left: 4px solid var(--orange);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 0 0 16px;
+}
+
+/* ===== 進み具合 ===== */
+.list-header { display: flex; justify-content: space-between; align-items: baseline; }
+#progress-text { color: var(--muted); }
+.progress {
+  height: 8px;
+  background: var(--green-light);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+#progress-bar { height: 100%; width: 0; background: var(--green); transition: width 0.3s; }
+
+/* ===== チェックリスト ===== */
+.category h3 {
+  font-size: 1rem;
+  margin: 16px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--line);
+}
+.category ul { list-style: none; margin: 0; padding: 0; }
+.category li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+}
+.category li label { flex: 1; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.category li input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green); }
+.category li.done .item-name { text-decoration: line-through; color: var(--muted); }
+.qty { color: var(--muted); font-size: 0.85rem; }
+.delete-btn {
+  border: none;
+  background: none;
+  color: var(--muted);
+  padding: 2px 8px;
+}
+.delete-btn:hover { color: #c0392b; background: none; }
+
+/* ===== 追加フォーム・操作ボタン ===== */
+.add-form { display: flex; gap: 8px; margin-top: 16px; }
+.add-form input { flex: 1; min-width: 0; }
+.actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+/* ===== 印刷するとき ===== */
+@media print {
+  .site-header, #condition-card, .add-form, .actions, .delete-btn, .site-footer, .tip { display: none !important; }
+  .card { border: none; }
+}
