@@ -20,6 +20,17 @@ body {
   line-height: 1.6;
 }
 
+/* ===== 広告表示（ステマ規制対応） ===== */
+.pr-notice {
+  margin: 0;
+  padding: 6px 16px;
+  background: #fff4e5;
+  color: var(--text);
+  font-size: 0.85rem;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
 /* ===== ヘッダー・フッター ===== */
 .site-header {
   background: var(--green);
