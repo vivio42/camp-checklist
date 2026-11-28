@@ -150,8 +150,11 @@ button:hover { background: var(--green-light); }
 .add-form input { flex: 1; min-width: 0; }
 .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 
+/* ===== 解説ページへの案内 ===== */
+.guide-list { margin: 0; padding-left: 1.2em; line-height: 1.8; }
+
 /* ===== 印刷するとき ===== */
 @media print {
-  .site-header, #condition-card, .add-form, .actions, .delete-btn, .site-footer, .tip { display: none !important; }
+  .site-header, #condition-card, .add-form, .actions, .delete-btn, .site-footer, .tip, #guide-card { display: none !important; }
   .card { border: none; }
 }
