@@ -62,10 +62,16 @@ const ITEM_MASTER = [
   { category: "スタイル別", name: "大きめのクーラーボックス（追加）", when: { styles: ["group"] } },
   { category: "スタイル別", name: "延長コード・電源タップ", when: { styles: ["group"] } },
   { category: "スタイル別", name: "コンパクトな調理器具（メスティンなど）", when: { styles: ["solo"] } },
-  { category: "スタイル別", name: "行き先・帰宅予定を家族や友人に連絡", when: { styles: ["solo"] } },
-  { category: "スタイル別", name: "ホイッスル・防犯ブザー", when: { styles: ["solo"] } },
   { category: "スタイル別", name: "暇つぶし（本・音楽・イヤホン）", when: { styles: ["solo"] } },
   { category: "スタイル別", name: "小さめの焚き火台", when: { styles: ["solo"] } },
+
+  // ソロの安全チェック（くわしい説明は guide-safety-check.html）
+  { category: "ソロの安全チェック", name: "行き先・帰宅予定を家族や友人に連絡", when: { styles: ["solo"] } },
+  { category: "ソロの安全チェック", name: "ホイッスル・防犯ブザー", when: { styles: ["solo"] } },
+  { category: "ソロの安全チェック", name: "キャンプ場の名前・住所・電話番号をメモ", when: { styles: ["solo"] } },
+  { category: "ソロの安全チェック", name: "スマホの位置情報（写真・SNS）をオフ", when: { styles: ["solo"] } },
+  { category: "ソロの安全チェック", name: "SNSの投稿は帰ってからにする", when: { styles: ["solo"] } },
+  { category: "ソロの安全チェック", name: "寝る前にライトを枕元に置く", when: { styles: ["solo"], minNights: 1 } },
 
   // ペット
   { category: "ペット", name: "リード・係留用ワイヤー", when: { pet: true } },
