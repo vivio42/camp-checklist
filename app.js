@@ -243,9 +243,12 @@ function createItemRow(item) {
   del.setAttribute("aria-label", `${item.name}を削除`);
   del.textContent = "✕";
   del.addEventListener("click", () => {
-    state.items = state.items.filter((i) => i.id !== item.id);
+    const index = state.items.findIndex((i) => i.id === item.id);
+    if (index === -1) return;
+    const [removed] = state.items.splice(index, 1);
     save();
     render();
+    showUndo(removed, index); // 間違えて消してもすぐ戻せるように
   });
 
   li.append(label, del);
@@ -260,6 +263,48 @@ function updateProgress() {
   progressBar.style.width = total ? `${(done / total) * 100}%` : "0";
 }
 
+// ---- 削除の「元に戻す」 ----
+// 消した持ち物を数秒だけ覚えておき、画面下のお知らせから戻せるようにする
+const UNDO_MS = 6000;
+let lastDeleted = null; // { item, index }
+let undoTimer = null;
+
+const undoBar = document.createElement("div");
+undoBar.className = "undo-bar";
+undoBar.hidden = true;
+undoBar.setAttribute("role", "status");
+undoBar.setAttribute("aria-live", "polite");
+const undoMsg = document.createElement("span");
+const undoBtn = document.createElement("button");
+undoBtn.type = "button";
+undoBtn.className = "undo-btn";
+undoBtn.textContent = "元に戻す";
+undoBar.append(undoMsg, undoBtn);
+document.body.appendChild(undoBar);
+
+function showUndo(item, index) {
+  lastDeleted = { item, index };
+  undoMsg.textContent = `「${item.name}」を削除しました`; // textContent で安全に表示
+  undoBar.hidden = false;
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(hideUndo, UNDO_MS);
+}
+
+function hideUndo() {
+  clearTimeout(undoTimer);
+  lastDeleted = null;
+  undoBar.hidden = true;
+}
+
+undoBtn.addEventListener("click", () => {
+  if (!lastDeleted) return;
+  const { item, index } = lastDeleted;
+  state.items.splice(Math.min(index, state.items.length), 0, item);
+  hideUndo();
+  save();
+  render();
+});
+
 // ---- イベント（ボタン操作など） ----
 
 // 「リストを作る」
@@ -269,6 +314,7 @@ conditionForm.addEventListener("submit", (event) => {
   if (hasChecked && !confirm("今のチェック状況はリセットされます。リストを作り直しますか？")) {
     return;
   }
+  hideUndo(); // 作り直したら、前のリストの「元に戻す」は使えなくする
   state.condition = readCondition();
   state.items = buildItems(state.condition);
   save();
@@ -295,6 +341,11 @@ addForm.addEventListener("submit", (event) => {
 
 // チェックを全部外す
 document.getElementById("uncheck-all").addEventListener("click", () => {
+  const checkedCount = state.items.filter((i) => i.checked).length;
+  if (checkedCount === 0) return; // 外すチェックがなければ何もしない
+  if (!confirm(`チェック済みの${checkedCount}個をすべて外します。よろしいですか？`)) {
+    return;
+  }
   state.items.forEach((i) => (i.checked = false));
   save();
   render();
