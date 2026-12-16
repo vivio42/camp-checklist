@@ -3,6 +3,7 @@
   --green: #2f6b4f;
   --green-light: #e6f1eb;
   --orange: #e07a2f;
+  --orange-dark: #b85a14; /* ボタン用：白い文字との差 約4.7:1 */
   --text: #2b2b2b;
   --muted: #6b6b6b;
   --bg: #f7f5ef;
@@ -91,12 +92,12 @@ button {
 button:hover { background: var(--green-light); }
 
 .btn-primary {
-  background: var(--orange);
-  border-color: var(--orange);
+  background: var(--orange-dark);
+  border-color: var(--orange-dark);
   color: #fff;
   font-weight: bold;
 }
-.btn-primary:hover { background: #c8661f; }
+.btn-primary:hover { background: #9a4a10; border-color: #9a4a10; } /* 約6.3:1 */
 
 /* ===== 季節の注意 ===== */
 .tip {
@@ -141,9 +142,45 @@ button:hover { background: var(--green-light); }
   border: none;
   background: none;
   color: var(--muted);
-  padding: 2px 8px;
+  padding: 0;
+  min-width: 44px;  /* 指で押しやすい大きさ（目安44px） */
+  min-height: 44px;
+  font-size: 1.1rem;
+  flex-shrink: 0;
 }
 .delete-btn:hover { color: #c0392b; background: none; }
+
+/* ===== 削除の「元に戻す」お知らせ ===== */
+.undo-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #333;
+  color: #fff;
+  padding: 8px 8px 8px 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+}
+.undo-bar[hidden] { display: none; }
+.undo-bar span { overflow-wrap: anywhere; }
+.undo-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  background: none;
+  border: 1px solid #ffd27a;
+  color: #ffd27a;  /* #333 の上で約11:1 */
+  font-weight: bold;
+  padding: 0 12px;
+  border-radius: 6px;
+}
+.undo-btn:hover { background: rgba(255, 210, 122, 0.15); }
 
 /* ===== 追加フォーム・操作ボタン ===== */
 .add-form { display: flex; gap: 8px; margin-top: 16px; }
@@ -155,6 +192,6 @@ button:hover { background: var(--green-light); }
 
 /* ===== 印刷するとき ===== */
 @media print {
-  .site-header, #condition-card, .add-form, .actions, .delete-btn, .site-footer, .tip, #guide-card { display: none !important; }
+  .site-header, #condition-card, .add-form, .actions, .delete-btn, .site-footer, .tip, #guide-card, .undo-bar { display: none !important; }
   .card { border: none; }
 }
